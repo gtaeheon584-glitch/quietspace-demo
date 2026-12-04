@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콰이어트스페이스 — 브랜드를 소개하는 모바일 페이지</title>
+<meta name="description" content="가게·브랜드·모임의 소개를 휴대폰 한 페이지로. 실제로 만든 예시 3가지를 직접 눌러보고 넘겨볼 수 있습니다.">
+<meta property="og:title" content="콰이어트스페이스 — 브랜드를 소개하는 모바일 페이지">
+<meta property="og:description" content="휴대폰 한 장으로 브랜드를 소개합니다. 예시 페이지 3가지를 직접 눌러보세요.">
+<meta name="theme-color" content="#F4F1E9">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --bg:#F4F1E9; --panel:#FFFDF8; --ink:#17201B; --muted:#6B7268; --line:#DFD9CA;
+  --accent:#2F5243; --accent-soft:#E3EAE3; --frame:#20241F; --shadow:0 18px 40px rgba(23,32,27,.10);
+  --serif:'Gowun Batang', serif; --sans:'Pretendard', -apple-system, system-ui, sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#12150F; --panel:#1A1E17; --ink:#F1EEE4; --muted:#9AA093; --line:#2C3128;
+  --accent:#9DC6A8; --accent-soft:#26302A; --frame:#050604; --shadow:0 20px 46px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);letter-spacing:-.01em;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+@media (min-width:760px){ .wrap{padding:0 40px} }
+
+/* ---------- top bar ---------- */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb, var(--bg) 82%, transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.on{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:baseline;gap:9px}
+.logo b{font-size:13px;font-weight:700;letter-spacing:.22em}
+.logo span{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+@media (max-width:520px){ .logo span{display:none} }
+.tools{display:flex;align-items:center;gap:8px}
+.tbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round}
+[data-theme="light"] .i-moon{display:none}
+[data-theme="dark"] .i-sun{display:none}
+.chip-top{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:999px;background:var(--accent);color:#F7F5EC;font-size:12.5px;font-weight:600;letter-spacing:.01em}
+.chip-top i{width:5px;height:5px;border-radius:50%;background:#F7F5EC;opacity:.8;display:block}
+@media (max-width:620px){ .chip-top{display:none} }
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 10px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--accent);opacity:.5}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,7.2vw,60px);line-height:1.32;letter-spacing:-.03em;margin-top:22px}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:9px;background:var(--accent);opacity:.16;border-radius:3px}
+.lede{margin-top:22px;font-size:15.5px;color:var(--muted);line-height:1.85;max-width:33em}
+.lede b{color:var(--ink);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.facts span{font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- cards ---------- */
+.cards{display:grid;gap:16px;padding:44px 0 8px;grid-template-columns:1fr}
+@media (min-width:880px){ .cards{grid-template-columns:repeat(3,1fr);gap:22px} }
+.card{position:relative;display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s, border-color .35s}
+@media (min-width:880px){
+  .card{grid-template-columns:1fr;gap:0;padding:16px 16px 20px;align-items:stretch}
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb, var(--accent) 40%, var(--line))}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:var(--frame);padding:5px;aspect-ratio:390/782}
+.card .shot img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.card .shot::after{content:'';position:absolute;left:50%;top:9px;transform:translateX(-50%);width:34px;height:4px;border-radius:3px;background:rgba(255,255,255,.28)}
+@media (min-width:880px){ .card .shot{aspect-ratio:390/560;margin-bottom:18px} }
+.card-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.card h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.card p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.go{margin-top:6px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.go svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;transition:transform .3s}
+.card:hover .go svg{transform:translateX(3px)}
+@media (min-width:880px){ .go{position:absolute;right:18px;bottom:18px;font-size:12px;color:var(--accent)} }
+
+/* ---------- offer ---------- */
+.offer{margin:52px 0 0;border-top:1px solid var(--line);padding:44px 0 0}
+.offer h2{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.5}
+.steps{display:grid;gap:14px;margin-top:26px;grid-template-columns:1fr}
+@media (min-width:760px){ .steps{grid-template-columns:repeat(3,1fr);gap:18px} }
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+.step b{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent);margin-bottom:12px}
+.step h3{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.step p{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* ---------- footer ---------- */
+footer{margin-top:52px;padding:34px 0 44px;border-top:1px solid var(--line)}
+.foot-title{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--muted)}
+.channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.channels li{list-style:none;font-size:12.5px;font-weight:500;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 13px;display:flex;gap:7px;align-items:center}
+.channels li b{font-weight:700}
+.channels li span{color:var(--muted)}
+.copy{margin-top:22px;font-size:11.5px;color:var(--muted);line-height:1.8}
+.copy a{border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="./"><b>QUIETSPACE</b><span>콰이어트스페이스</span></a>
+    <div class="tools">
+      <button class="tbtn" id="theme" aria-label="라이트·다크 전환">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+      </button>
+      <a class="chip-top" href="#contact"><i></i>첫 화면 시안 무료</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Mobile Page &amp; Landing</div>
+    <h1>브랜드의 첫인상을<br><span class="u">한 페이지</span>에 담습니다</h1>
+    <p class="lede">가게든, 개인 작업실이든, 모임이든. 소개·사진·메뉴·위치·문의까지 한 장에 정리해 링크 하나로 보여드립니다. 아래 세 가지는 <b>실제로 만든 예시 페이지</b>예요. 눌러보고 넘겨보세요.</p>
+    <div class="facts"><span>39,000원</span><span>첫 화면 시안 무료</span><span>수정 2회 포함</span><span>2~3일</span></div>
+  </section>
+
+  <section class="cards">
+    <a class="card" href="cafe/">
+      <div class="shot"><img src="assets/preview/cafe.webp" alt="카페 온도 예시 페이지 첫 화면" loading="lazy" width="390" height="784"></div>
+      <div class="card-body">
+        <span class="tag">가게 · 카페</span>
+        <h2>카페 온도</h2>
+        <p>첫 화면·메뉴·오시는 길·예약까지. 탭을 눌러 화면이 바뀌는 걸 볼 수 있어요.</p>
+        <span class="go">눌러보기
+          <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="card" href="studio/">
+      <div class="shot"><img src="assets/preview/studio.webp" alt="스튜디오 하루 예시 페이지 첫 화면" loading="lazy" width="390" height="784"></div>
+      <div class="card-body">
+        <span class="tag">개인 브랜드 · 포트폴리오</span>
+        <h2>스튜디오 하루</h2>
+        <p>작업물을 골라 보고, 카드를 눌러 자세히. 문의 버튼까지 한 페이지에.</p>
+        <span class="go">눌러보기
+          <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="card" href="club/">
+      <div class="shot"><img src="assets/preview/club.webp" alt="무브 필름클럽 예시 페이지 첫 화면" loading="lazy" width="390" height="784"></div>
+      <div class="card-body">
+        <span class="tag">동아리 · 행사 · 링크</span>
+        <h2>무브 필름클럽</h2>
+        <p>다음 모임까지 남은 시간, 일정 안내, 링크 모음까지 원페이지로.</p>
+        <span class="go">눌러보기
+          <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <section class="offer">
+    <h2>이름과 사진만 있으면 시작할 수 있어요</h2>
+    <div class="steps">
+      <div class="step"><b>STEP 01</b><h3>채팅으로 내용 전달</h3><p>가게·브랜드 이름, 소개, 사진, 링크를 보내주세요.</p></div>
+      <div class="step"><b>STEP 02</b><h3>첫 화면 시안 무료</h3><p>1~2일 안에 첫 화면을 먼저 보여드려요. 마음에 안 드시면 그냥 안 하셔도 됩니다.</p></div>
+      <div class="step"><b>STEP 03</b><h3>나머지 화면 → 링크 전달</h3><p>수정 2회 포함, 사진 주신 날부터 2~3일. 완성된 링크로 전달드려요.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-title">문의</div>
+    <ul class="channels">
+      <li><b>번개장터</b><span>'kmichael'</span></li>
+      <li><b>당근</b><span>'콰이어트스페이스'</span></li>
+      <li><b>인스타그램</b><span>@quiet_s._.pace</span></li>
+    </ul>
+    <p class="copy">
+      예시 속 브랜드·이름·주소는 모두 가상입니다. 실제 작업에는 보내주신 내용으로 만듭니다.<br>
+      © 2026 QuietSpace · 모바일 페이지 · 랜딩페이지 제작
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme'), nav=document.getElementById('nav');
+  try{ var saved=localStorage.getItem('qs-theme'); if(saved) root.dataset.theme=saved; }catch(e){}
+  function sync(){ document.querySelector('meta[name=theme-color]').setAttribute('content', root.dataset.theme==='dark' ? '#12150F' : '#F4F1E9'); }
+  sync();
+  btn.addEventListener('click', function(){
+    root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
+    try{ localStorage.setItem('qs-theme', root.dataset.theme); }catch(e){}
+    sync();
+  });
+  addEventListener('scroll', function(){ nav.classList.toggle('on', scrollY>8); }, {passive:true});
+})();
+</script>
+</body>
+</html>

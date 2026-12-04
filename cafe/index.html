@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>카페 온도 — 연남동 | 예시 페이지</title>
+<meta name="description" content="연남동 골목 끝, 여덟 자리 작은 카페. 메뉴와 영업시간, 오시는 길을 한 페이지에.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{
+  --bg:#F7F4EE; --card:#FFFFFF; --ink:#1B211E; --muted:#6E6A5F; --soft:#96907F;
+  --line:#E7E1D4; --accent:#2F5243; --accent-ink:#F7F4EE; --accent-soft:#E7EDE6;
+  --backdrop:#E7E1D3; --shadow:0 10px 30px rgba(27,33,30,.07);
+  --serif:'Gowun Batang', serif; --sans:'Pretendard', -apple-system, system-ui, sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#15130F; --card:#1F1C17; --ink:#F3EEE3; --muted:#A69E8E; --soft:#7E7768;
+  --line:#322D25; --accent:#9EC4A8; --accent-ink:#15130F; --accent-soft:#26302A;
+  --backdrop:#0A0907; --shadow:0 12px 34px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+body{background:var(--backdrop);font-family:var(--sans);color:var(--ink);line-height:1.6;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.page{position:relative;max-width:520px;margin:0 auto;background:var(--bg);min-height:100vh;overflow-x:clip}
+@media (min-width:560px){ .page{box-shadow:0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.08)} }
+
+/* floating controls */
+.float{position:absolute;z-index:60;top:14px;display:flex;gap:8px}
+.float.left{left:14px}
+.float.right{right:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;background:rgba(20,22,20,.42);color:#fff;font-size:12px;font-weight:600;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);transition:background .25s}
+.pill:hover{background:rgba(20,22,20,.62)}
+.pill svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pill.icon{width:36px;padding:0;justify-content:center}
+@media (min-width:560px){
+  .float.left{left:calc(50% - 260px + 14px)}
+  .float.right{right:calc(50% - 260px + 14px)}
+}
+
+/* hero */
+.hero{position:relative;height:min(72vh,560px);min-height:420px;overflow:hidden;background:#2A2A24}
+.hero img{width:100%;height:100%;object-fit:cover;animation:slow 18s ease-out both}
+@keyframes slow{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,16,13,.42) 0%,rgba(12,16,13,0) 32%,rgba(12,16,13,.18) 62%,rgba(12,16,13,.78) 100%)}
+.hero .top{position:absolute;z-index:2;top:64px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:10.5px;letter-spacing:.26em;font-weight:600}
+.hero .top span:last-child{letter-spacing:.14em;opacity:.85}
+.hero-text{position:absolute;z-index:2;left:22px;right:22px;bottom:24px;color:#fff}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.01em;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(6px)}
+.status i{width:6px;height:6px;border-radius:50%;background:#7DE3A2;box-shadow:0 0 0 3px rgba(125,227,162,.25)}
+.status.closed i{background:#FFB4A2;box-shadow:0 0 0 3px rgba(255,180,162,.22)}
+.hero h1{margin-top:14px;font-family:var(--serif);font-size:34px;line-height:1.34;font-weight:700;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.28)}
+.hero .sub{margin-top:10px;font-size:13px;line-height:1.7;opacity:.9}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:40;display:flex;gap:2px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .tab{position:relative;flex:1;height:54px;font-size:13.5px;font-weight:600;color:var(--soft);letter-spacing:-.01em;transition:color .2s}
+.tabs .tab.on{color:var(--ink)}
+.tabs .tab::after{content:'';position:absolute;left:50%;bottom:-1px;transform:translateX(-50%) scaleX(0);width:44%;height:2px;background:var(--accent);transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.tabs .tab.on::after{transform:translateX(-50%) scaleX(1)}
+
+/* panels */
+.panel{display:none;padding:26px 22px 12px;animation:fade .45s cubic-bezier(.2,.7,.3,1) both}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.sec-label{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
+h2{font-family:var(--serif);font-size:22px;line-height:1.45;font-weight:700;letter-spacing:-.02em}
+.body-text{margin-top:12px;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.body-text + .body-text{margin-top:10px}
+
+/* signature */
+.sig{display:flex;gap:10px;overflow-x:auto;padding:18px 22px 8px;margin:0 -22px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sig::-webkit-scrollbar{display:none}
+.sig a{flex:0 0 132px;scroll-snap-align:start}
+.sig .ph{width:132px;height:132px;border-radius:14px;overflow:hidden;background:var(--line)}
+.sig .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sig a:hover .ph img{transform:scale(1.05)}
+.sig b{display:block;margin-top:9px;font-size:12.5px;font-weight:600}
+.sig span{font-size:11.5px;color:var(--soft)}
+
+/* info rows */
+.rows{margin-top:22px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.row dt{color:var(--soft);flex:none}
+.row dd{font-weight:500;text-align:right;line-height:1.5}
+.row dd small{display:block;color:var(--soft);font-weight:400;font-size:11.5px;margin-top:2px}
+
+/* cta */
+.cta{margin-top:24px;background:var(--accent);color:var(--accent-ink);border-radius:18px;padding:22px 20px}
+.cta h3{font-family:var(--serif);font-size:18px;line-height:1.5;font-weight:700}
+.cta p{margin-top:7px;font-size:12.5px;opacity:.82;line-height:1.7}
+.cta .btns{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:12px;font-size:13px;font-weight:600;transition:transform .15s, opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.solid{background:var(--accent-ink);color:var(--accent)}
+.btn.ghost{border:1px solid var(--accent-ink);opacity:.9}
+.btn.line{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* menu */
+.chips{display:flex;gap:7px;margin:18px 0 4px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;color:var(--soft);transition:.2s}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.menu-group{margin-top:20px}
+.menu-group h3{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent);margin-bottom:4px}
+.menu-list{list-style:none}
+.menu-list li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.menu-list .n{font-size:14px;font-weight:600;white-space:nowrap}
+.menu-list .d{flex:1;height:1px;border-bottom:1px dotted var(--line);transform:translateY(-3px)}
+.menu-list .p{font-size:13.5px;font-weight:600;white-space:nowrap}
+.menu-list .sub{display:block;font-size:11.5px;color:var(--soft);font-weight:400;margin-top:3px;white-space:normal}
+.menu-note{margin-top:22px;padding:14px 16px;background:var(--accent-soft);border-radius:12px;font-size:12px;color:var(--muted);line-height:1.7}
+.menu-note b{color:var(--accent)}
+
+/* visit */
+.map{margin-top:18px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#EDE8DA;position:relative}
+.map svg{display:block;width:100%;height:auto}
+[data-theme="dark"] .map{opacity:.86}
+.map-cap{margin-top:8px;font-size:10.5px;color:var(--soft);text-align:center}
+.hours{margin-top:22px;width:100%;border-collapse:collapse;font-size:12.5px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.hours td:last-child{text-align:right;font-weight:500;color:var(--ink)}
+.hours tr.today td{color:var(--accent);font-weight:600}
+.hours tr.today td:last-child{color:var(--accent)}
+.hours tr.off td:last-child{color:var(--soft);font-weight:400}
+.hours .badge{font-size:9.5px;font-weight:700;letter-spacing:.1em;background:var(--accent);color:var(--accent-ink);border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:1px}
+
+/* footer */
+footer{margin-top:30px;padding:22px;border-top:1px solid var(--line)}
+footer p{font-size:11px;color:var(--soft);line-height:1.9}
+footer a{border-bottom:1px solid var(--line);color:var(--muted)}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:100;display:none}
+.sheet.open{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(12,14,12,.5);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
+.sheet.in .dim{opacity:1}
+.sheet .panelbox{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 22px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow-y:auto}
+.sheet.in .panelbox{transform:none}
+.grab{width:38px;height:4px;border-radius:3px;background:var(--line);margin:2px auto 16px}
+.sheet h3{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.5}
+.sheet .hint{margin-top:6px;font-size:12px;color:var(--soft);line-height:1.7}
+.field{margin-top:14px}
+.field label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+.field input,.field select,.field textarea{width:100%;height:46px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;appearance:none}
+.field textarea{height:80px;padding:11px 13px;resize:none;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field.two .field{margin-top:0}
+.sheet .submit{width:100%;height:50px;margin-top:18px;border-radius:13px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:700}
+.sheet .fine{margin-top:10px;font-size:10.5px;color:var(--soft);line-height:1.7;text-align:center}
+.done{text-align:center;padding:14px 0 6px}
+.done .ok{width:54px;height:54px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;margin:0 auto 16px}
+.done .ok svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.done p{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.8}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,14px);z-index:200;background:#1B211E;color:#F7F4EE;font-size:12.5px;font-weight:500;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.24)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="float left"><a class="pill" href="../"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>예시 목록</a></div>
+<div class="float right"><button class="pill icon" id="theme" aria-label="라이트·다크 전환"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg></button></div>
+
+<div class="page">
+
+  <header class="hero">
+    <img src="../assets/img/cafe-interior.webp" alt="햇살이 드는 카페 온도 내부" width="941" height="1672">
+    <div class="top"><span>CAFE ONDO</span><span>연남동</span></div>
+    <div class="hero-text">
+      <span class="status" id="status"><i></i><span id="statusText">영업 중 · 21:00 마감</span></span>
+      <h1>천천히 식는<br>커피 한 잔</h1>
+      <p class="sub">직접 내리는 핸드드립, 매일 아침 굽는 케이크<br>여덟 자리, 조용한 골목 끝에서.</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="페이지 탭">
+    <button class="tab on" data-tab="home" role="tab" aria-selected="true">소개</button>
+    <button class="tab" data-tab="menu" role="tab" aria-selected="false">메뉴</button>
+    <button class="tab" data-tab="visit" role="tab" aria-selected="false">오시는 길</button>
+  </nav>
+
+  <section class="panel on" id="p-home" role="tabpanel">
+    <div class="sec-label">ABOUT</div>
+    <h2>골목 끝, 여덟 자리</h2>
+    <p class="body-text">좁은 골목 끝에 있는 작은 카페입니다. 창가 자리에 앉으면 오후 햇살이 오래 머뭅니다.</p>
+    <p class="body-text">원두는 매주 조금씩 볶고, 케이크는 문 열기 전에 구워 둡니다. 급할 때보다 천천히 앉아 있고 싶은 날에 어울리는 곳이에요.</p>
+
+    <div class="sig">
+      <a href="#" data-go="menu">
+        <div class="ph"><img src="../assets/img/latte.webp" alt="딸기 크림 라떼" loading="lazy" width="941" height="1672"></div>
+        <b>딸기 크림 라떼</b><span>7,000원</span>
+      </a>
+      <a href="#" data-go="menu">
+        <div class="ph"><img src="../assets/img/cheesecake.webp" alt="바스크 치즈케이크" loading="lazy" width="941" height="1672"></div>
+        <b>바스크 치즈케이크</b><span>7,000원</span>
+      </a>
+      <a href="#" data-go="menu">
+        <div class="ph"><img src="../assets/img/cafe-interior.webp" alt="핸드드립 커피" loading="lazy" width="941" height="1672"></div>
+        <b>핸드드립</b><span>7,500원</span>
+      </a>
+    </div>
+
+    <dl class="rows">
+      <div class="row"><dt>영업시간</dt><dd>12:00 – 21:00<small>라스트 오더 20:30</small></dd></div>
+      <div class="row"><dt>휴무</dt><dd>매주 월요일</dd></div>
+      <div class="row"><dt>주소</dt><dd>마포구 동교로27길 14<small>홍대입구역 3번 출구 도보 7분</small></dd></div>
+      <div class="row"><dt>좌석</dt><dd>8석 · 단체 예약 X</dd></div>
+    </dl>
+
+    <div class="cta">
+      <h3>자리 남아 있을 때,<br>미리 알려주세요</h3>
+      <p>주말 낮에는 자리가 금방 찹니다. 아래 버튼으로 편하게 문의해 주세요.</p>
+      <div class="btns">
+        <button class="btn solid" data-sheet>예약 문의</button>
+        <button class="btn ghost" data-toast="인스타 DM으로 연결됩니다 (예시 링크)">인스타 DM</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-menu" role="tabpanel">
+    <div class="sec-label">MENU</div>
+    <h2>오늘의 메뉴</h2>
+    <p class="body-text">원두는 매주 볶고, 케이크는 매일 아침 굽습니다.</p>
+
+    <div class="chips" id="chips">
+      <button class="chip on" data-cat="all">전체</button>
+      <button class="chip" data-cat="coffee">커피</button>
+      <button class="chip" data-cat="noncoffee">논커피</button>
+      <button class="chip" data-cat="dessert">디저트</button>
+    </div>
+
+    <div class="menu-group" data-cat="coffee">
+      <h3>COFFEE</h3>
+      <ul class="menu-list">
+        <li><span class="n">아메리카노</span><span class="d"></span><span class="p">5,000</span></li>
+        <li><span class="n">온도 라떼<span class="sub">진한 에스프레소와 고소한 우유</span></span><span class="d"></span><span class="p">6,500</span></li>
+        <li><span class="n">카푸치노</span><span class="d"></span><span class="p">6,000</span></li>
+        <li><span class="n">핸드드립<span class="sub">싱글 오리진 · 오늘의 원두 안내</span></span><span class="d"></span><span class="p">7,500</span></li>
+        <li><span class="n">콜드브루</span><span class="d"></span><span class="p">6,500</span></li>
+      </ul>
+    </div>
+
+    <div class="menu-group" data-cat="noncoffee">
+      <h3>NON-COFFEE</h3>
+      <ul class="menu-list">
+        <li><span class="n">딸기 크림 라떼<span class="sub">겨울 한정 · 생딸기로</span></span><span class="d"></span><span class="p">7,000</span></li>
+        <li><span class="n">말차 라떼</span><span class="d"></span><span class="p">6,500</span></li>
+        <li><span class="n">자몽 에이드</span><span class="d"></span><span class="p">6,800</span></li>
+        <li><span class="n">캐모마일 티</span><span class="d"></span><span class="p">5,500</span></li>
+      </ul>
+    </div>
+
+    <div class="menu-group" data-cat="dessert">
+      <h3>DESSERT</h3>
+      <ul class="menu-list">
+        <li><span class="n">바스크 치즈케이크<span class="sub">겉은 진하게, 속은 부드럽게</span></span><span class="d"></span><span class="p">7,000</span></li>
+        <li><span class="n">갸또 쇼콜라</span><span class="d"></span><span class="p">6,800</span></li>
+        <li><span class="n">버터 스콘</span><span class="d"></span><span class="p">4,500</span></li>
+        <li><span class="n">말차 휘낭시에</span><span class="d"></span><span class="p">3,500</span></li>
+      </ul>
+    </div>
+
+    <div class="menu-note"><b>포장 가능</b> · 텀블러 지참 시 500원 할인 · 케이크는 하루 6개 한정이라 미리 말씀해 주시면 남겨 둡니다.</div>
+  </section>
+
+  <section class="panel" id="p-visit" role="tabpanel">
+    <div class="sec-label">VISIT</div>
+    <h2>오시는 길</h2>
+
+    <div class="map">
+      <svg viewBox="0 0 420 250" role="img" aria-label="카페 온도 주변 약도">
+        <rect width="420" height="250" fill="#E9E3D2"/>
+        <g fill="#DDD5BF">
+          <rect x="10" y="10" width="80" height="52" rx="4"/>
+          <rect x="104" y="10" width="132" height="52" rx="4"/>
+          <rect x="266" y="10" width="144" height="52" rx="4"/>
+          <rect x="10" y="76" width="80" height="58" rx="4"/>
+          <rect x="104" y="76" width="132" height="58" rx="4"/>
+          <rect x="266" y="76" width="66" height="58" rx="4"/>
+          <rect x="344" y="76" width="66" height="58" rx="4"/>
+          <rect x="10" y="162" width="80" height="78" rx="4"/>
+          <rect x="104" y="162" width="132" height="78" rx="4"/>
+          <rect x="266" y="162" width="66" height="78" rx="4"/>
+        </g>
+        <rect x="344" y="162" width="66" height="78" rx="4" fill="#CFD9C5"/>
+        <circle cx="361" cy="181" r="5" fill="#B9C7AE"/>
+        <circle cx="379" cy="198" r="7.5" fill="#B9C7AE"/>
+        <circle cx="394" cy="176" r="4" fill="#B9C7AE"/>
+        <path d="M0 150h420" stroke="#F8F5EC" stroke-width="16"/>
+        <path d="M252 0v250" stroke="#F8F5EC" stroke-width="13"/>
+        <path d="M0 150h420" stroke="#E3DCC9" stroke-width="1.2" stroke-dasharray="7 7"/>
+        <path d="M336 214 L300 198 L252 184 L200 158 L168 130" fill="none" stroke="#2F5243" stroke-width="2" stroke-dasharray="5 5" opacity=".38"/>
+        <circle cx="336" cy="214" r="4" fill="#8C8574"/>
+        <text x="345" y="217.5" font-size="9" fill="#8C8574" font-family="Pretendard, sans-serif">홍대입구역 3번 출구</text>
+        <text x="12" y="144" font-size="9.5" fill="#A79E88" font-family="Pretendard, sans-serif">동교로27길</text>
+        <text x="244" y="46" font-size="9.5" fill="#A79E88" font-family="Pretendard, sans-serif" transform="rotate(90 244 46)">연남로</text>
+        <rect x="112" y="80" width="88" height="28" rx="8" fill="#2F5243"/>
+        <path d="M148 106h16l-8 10z" fill="#2F5243"/>
+        <text x="156" y="99" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Pretendard, sans-serif">카페 온도</text>
+        <circle cx="156" cy="123" r="6.5" fill="#2F5243" stroke="#F8F5EC" stroke-width="3"/>
+      </svg>
+    </div>
+    <p class="map-cap">지도는 예시 이미지입니다 · 실제 제작 시 지도 앱과 연결됩니다</p>
+
+    <dl class="rows">
+      <div class="row"><dt>주소</dt><dd>서울 마포구 동교로27길 14<small>2층, 계단으로 올라와 주세요</small></dd></div>
+      <div class="row"><dt>전화</dt><dd>채팅으로 문의<small>예약은 인스타 DM으로 받습니다</small></dd></div>
+      <div class="row"><dt>주차</dt><dd>건물 뒤 1대<small>골목 주차는 어려워요</small></dd></div>
+    </dl>
+
+    <h3 style="margin-top:26px;font-family:var(--serif);font-size:16px;font-weight:700">영업시간</h3>
+    <table class="hours" id="hours"></table>
+
+    <div class="cta" style="margin-top:22px">
+      <h3>지도 앱으로 열기</h3>
+      <p>낯선 골목이라 헷갈릴 수 있어요. 아래 버튼으로 길을 확인하세요.</p>
+      <div class="btns">
+        <button class="btn solid" data-toast="카카오맵으로 연결됩니다 (예시)">카카오맵</button>
+        <button class="btn ghost" data-toast="네이버지도로 연결됩니다 (예시)">네이버지도</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>카페 온도 · 서울 마포구 동교로27길 14 (가상 주소)<br>
+    이 페이지는 <a href="../">콰이어트스페이스</a>에서 만든 예시입니다. 이름과 주소는 모두 가상입니다.</p>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="dim" data-close></div>
+  <div class="panelbox" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <div id="sheetBody">
+      <h3 id="sheetTitle">예약 문의</h3>
+      <p class="hint">원하시는 날짜와 시간을 남겨 주시면 확인 후 연락드립니다.</p>
+      <form id="bookForm" novalidate>
+        <div class="field"><label for="nm">이름</label><input id="nm" name="name" placeholder="예약자 성함" autocomplete="name"></div>
+        <div class="field two">
+          <div class="field"><label for="dt">날짜</label><input id="dt" name="date" type="date"></div>
+          <div class="field"><label for="pp">인원</label>
+            <select id="pp" name="people"><option>1명</option><option selected>2명</option><option>3명</option><option>4명</option><option>5명 이상</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="tm">시간</label>
+          <select id="tm" name="time">
+            <option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option>
+            <option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option>
+          </select>
+        </div>
+        <div class="field"><label for="ms">남기실 말</label><textarea id="ms" name="memo" placeholder="창가 자리, 케이크 남겨 두기 등"></textarea></div>
+        <button class="submit" type="submit">예약 요청 보내기</button>
+        <p class="fine">이 페이지는 제작 예시입니다 · 실제로 전송되지는 않습니다</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  /* theme */
+  try{ var t=localStorage.getItem('qs-theme'); if(t) root.dataset.theme=t; }catch(e){}
+  document.getElementById('theme').addEventListener('click', function(){
+    root.dataset.theme = root.dataset.theme==='dark' ? 'light' : 'dark';
+    try{ localStorage.setItem('qs-theme', root.dataset.theme); }catch(e){}
+  });
+
+  /* toast */
+  var toast=document.getElementById('toast'), tid;
+  function say(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(tid); tid=setTimeout(function(){toast.classList.remove('show')},2200); }
+  document.addEventListener('click', function(e){
+    var el=e.target.closest('[data-toast]');
+    if(el){ e.preventDefault(); say(el.getAttribute('data-toast')); }
+  });
+
+  /* tabs */
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function go(name){
+    tabs.forEach(function(b){
+      var on=b.dataset.tab===name;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+    });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p.id==='p-'+name); });
+    var bar=document.querySelector('.tabs'), y=bar.getBoundingClientRect().top+window.scrollY-1;
+    if(window.scrollY>y+2) window.scrollTo({top:y, behavior:'smooth'});
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.tab); }); });
+  document.querySelectorAll('[data-go]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); go(a.dataset.go); });
+  });
+
+  /* menu filter */
+  var chips=document.querySelectorAll('.chip'), groups=document.querySelectorAll('.menu-group');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.toggle('on', x===c); });
+      var cat=c.dataset.cat;
+      groups.forEach(function(g){ g.style.display = (cat==='all'||g.dataset.cat===cat) ? '' : 'none'; });
+    });
+  });
+
+  /* open status + hours */
+  var openHour=12, closeHour=21;
+  var now=new Date(), day=now.getDay(), mins=now.getHours()*60+now.getMinutes();
+  var st=document.getElementById('status'), stText=document.getElementById('statusText');
+  if(day===1){ st.classList.add('closed'); stText.textContent='오늘 휴무 · 내일 12:00 오픈'; }
+  else if(mins < openHour*60){ st.classList.add('closed'); stText.textContent='영업 준비 중 · 12:00 오픈'; }
+  else if(mins >= closeHour*60){ st.classList.add('closed'); stText.textContent='영업 종료 · 내일 12:00 오픈'; }
+  else { stText.textContent='영업 중 · '+closeHour+':00 마감'; }
+
+  var names=['일','월','화','수','목','금','토'];
+  var tbl=document.getElementById('hours'), rows='';
+  for(var i=0;i<7;i++){
+    var today = (i===day);
+    if(i===1){ rows+='<tr class="off'+(today?' today':'')+'"><td>월요일'+(today?'<span class="badge">오늘</span>':'')+'</td><td>휴무</td></tr>'; }
+    else { rows+='<tr class="'+(today?'today':'')+'"><td>'+names[i]+'요일'+(today?'<span class="badge">오늘</span>':'')+'</td><td>12:00 – 21:00</td></tr>'; }
+  }
+  tbl.innerHTML=rows;
+
+  /* sheet */
+  var sheet=document.getElementById('sheet');
+  function openSheet(){ sheet.classList.add('open'); requestAnimationFrame(function(){ sheet.classList.add('in'); }); sheet.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+  function closeSheet(){ sheet.classList.remove('in'); sheet.setAttribute('aria-hidden','true'); document.body.style.overflow=''; setTimeout(function(){ sheet.classList.remove('open'); },380); }
+  document.querySelectorAll('[data-sheet]').forEach(function(b){ b.addEventListener('click', openSheet); });
+  sheet.querySelector('[data-close]').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && sheet.classList.contains('open')) closeSheet(); });
+
+  var form=document.getElementById('bookForm'), body=document.getElementById('sheetBody'), saved=body.innerHTML;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!document.getElementById('nm').value.trim()){ document.getElementById('nm').focus(); say('성함을 적어 주세요'); return; }
+    body.innerHTML = '<div class="done"><div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>'
+      + '<h3>예약 요청이 접수되었어요</h3>'
+      + '<p>확인되는 대로 연락드릴게요.<br><br><span style="color:var(--soft)">예시 화면입니다 · 이 페이지는 제작 예시라 실제로 전송되지 않습니다.</span></p>'
+      + '<button class="submit" style="margin-top:16px" id="again">다시 작성하기</button></div>';
+    document.getElementById('again').addEventListener('click', function(){ body.innerHTML=saved; bindForm(); });
+  });
+  function bindForm(){
+    var f=document.getElementById('bookForm');
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!document.getElementById('nm').value.trim()){ document.getElementById('nm').focus(); say('성함을 적어 주세요'); return; }
+      body.innerHTML = '<div class="done"><div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>'
+        + '<h3>예약 요청이 접수되었어요</h3>'
+        + '<p>확인되는 대로 연락드릴게요.<br><br><span style="color:var(--soft)">예시 화면입니다 · 이 페이지는 제작 예시라 실제로 전송되지 않습니다.</span></p>'
+        + '<button class="submit" style="margin-top:16px" id="again">다시 작성하기</button></div>';
+      document.getElementById('again').addEventListener('click', function(){ body.innerHTML=saved; bindForm(); });
+    });
+  }
+})();
+</script>
+</body>
+</html>
